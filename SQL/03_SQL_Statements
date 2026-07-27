@@ -1,0 +1,264 @@
+## Statements of SQL
+
+1. Data Definition Language (DDL)
+2. Data Manipulation Language (DML)
+3. Transaction Control Language (TCL)
+4. Data Control Language (DCL)
+5. Data Query Language (DQL)
+
+⸻
+
+** Data Definition Language (DDL) **
+
+* This language is used to construct, modify & remove the object from the database.
+* It has 5 statements:
+    * Create
+    * Rename
+    * Alter
+    * Truncate
+    * Drop
+
+⸻
+
+1.CREATE
+
+It is used to create the table inside database.
+
+SYNTAX:
+CREATE TABLE TABLENAME
+(
+    Col_name1  Datatype  [Constraints],
+    ...
+    Col_namen  Datatype  [Constraints]
+);
+
+EXAMPLE:
+CREATE TABLE PRODUCT
+(
+    PID    NUMBER(3) PRIMARY KEY,
+    PNAME  VARCHAR(20) NOT NULL,
+    PRICE  NUMBER(8,2) NOT NULL CHECK(PRICE > 0),
+    QTTY   NUMBER(2) DEFAULT 1,
+    MFD    DATE
+);
+EXECUTE : DESC PRODUCT
+
+-----> To display all existing table
+SELECT * FROM TAB;
+
+------> To clear the screen
+CLEAR SCR
+
+TO CREATE A CHILD TABLE:
+Syntax:
+CREATE TABLE TableName
+(
+    Col_name1 Datatype [Constraints],
+    ...
+    Col_namen Datatype,
+
+    CONSTRAINT Col_name_fk
+    FOREIGN KEY (Col_name)
+    REFERENCES Parent_table (Col_name)
+);
+
+EXAMPLE:
+CREATE TABLE CUSTOMER
+(
+    CID     NUMBER(3) PRIMARY KEY,
+    CNAME   VARCHAR(20) NOT NULL,
+    CNO     NUMBER(10) UNIQUE NOT NULL
+            CHECK(LENGTH(CNO) = 10),
+
+    ADDRESS VARCHAR(20),
+
+    PID     NUMBER(3),
+
+    CONSTRAINT PID_FK
+    FOREIGN KEY(PID)
+    REFERENCES PRODUCT(PID)
+);
+
+# RENAME
+It is used to change the table name.
+
+## Syntax
+
+```sql
+RENAME TABLENAME TO NEW_NAME;
+```
+
+## Example
+
+```sql
+RENAME CUSTOMER TO CUS;
+```
+
+# ALTER
+It is used to modify the structure of the table.
+
+## 1) To Add a Column
+
+### Syntax:
+```sql
+ALTER TABLE TABLENAME
+ADD ColumnName Datatype [Constraints];
+```
+
+### Example
+
+```sql
+ALTER TABLE CUS
+ADD Mail_id VARCHAR(20);
+```
+
+## 2) To Change the Column Name
+### Syntax
+
+```sql
+ALTER TABLE TABLENAME
+RENAME COLUMN Column_Name TO NewName;
+```
+
+### Example
+
+```sql
+ALTER TABLE CUS
+RENAME COLUMN Mail_id TO MailID;
+```
+
+## 3) To Change Datatype
+### Syntax
+
+```sql
+ALTER TABLE TABLENAME
+MODIFY Column_Name New_Datatype;
+```
+
+### Example
+
+```sql
+ALTER TABLE CUS
+MODIFY MailID CHAR(20);
+```
+
+## 4) To Change Constraints
+### Syntax
+
+```sql
+ALTER TABLE TABLENAME
+MODIFY Column_Name Datatype New_Constraint;
+```
+
+### Example 1
+
+```sql
+ALTER TABLE CUS
+MODIFY MailID CHAR(20) UNIQUE NOT NULL;
+```
+
+### Example 2
+
+```sql
+ALTER TABLE CUS
+MODIFY MailID CHAR(20) NULL;
+```
+
+
+## 5) To Drop a Column
+### Syntax
+
+```sql
+ALTER TABLE TABLENAME
+DROP COLUMN Column_Name;
+```
+
+### Example
+
+```sql
+ALTER TABLE CUS
+DROP COLUMN MailID;
+```
+
+
+# TRUNCATE
+It is used to delete all the records from the table without affecting the table structure.
+
+## Syntax
+
+```sql
+TRUNCATE TABLE TN;
+```
+
+### Example
+
+```sql
+TRUNCATE TABLE CLERK;
+```
+
+# DROP
+
+It is used to delete the table from the database.
+
+## Syntax
+
+```sql
+DROP TABLE TN;
+```
+
+### Example
+
+```sql
+DROP TABLE CLERK;
+```
+
+- It displays deleted table from the database.
+
+```sql
+SELECT * FROM RECYCLEBIN;
+```
+
+---
+
+# FLASHBACK
+
+It is used to recover the table from the Recycle Bin.
+
+## Syntax
+
+```sql
+FLASHBACK TABLE TN
+TO BEFORE DROP;
+```
+
+### Example
+
+```sql
+FLASHBACK TABLE CLERK
+TO BEFORE DROP;
+```
+
+---
+
+# PURGE
+It is used to delete the table from Recycle Bin.
+
+## Syntax
+```sql
+PURGE TABLE TN;
+```
+
+### Example
+```sql
+PURGE TABLE CLERK;
+```
+
+# Difference between TRUNCATE and DROP
+
+| TRUNCATE                                          | DROP                                                                                          |
+|---------------------------------------------------|------|
+| It is used to delete the records in a table.      | It is used to drop the table.                                                                 |
+| Data will not recover once the data is truncated. | Table can restore after dropping the table from the database (using Flashback, if available). |
+
+
+
