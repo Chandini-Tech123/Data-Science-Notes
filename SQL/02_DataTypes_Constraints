@@ -1,0 +1,507 @@
+# 📘 Chapter 2: Database Concepts
+
+[🏠 Home](README.md) | [⬅️ Previous](01_Introduction_to_SQL.md) | [➡️ Next](03_SQL_Commands.md)
+
+---
+
+# Database Concepts
+
+** Data Types **
+  - CHAR
+  - VARCHAR
+  - VARCHAR2
+  - NUMBER
+  - DATE
+  - Large Objects (CLOB & BLOB)
+
+** Constraints **
+  - UNIQUE
+  - NOT NULL
+  - CHECK
+  - DEFAULT
+  - PRIMARY KEY
+  - FOREIGN KEY
+- Difference between Primary Key and Foreign Key
+
+---
+
+# What is RDBMS?
+
+**RDBMS (Relational Database Management System)** is software used to store and manage data in the form of tables.
+
+### Features
+
+- Stores data in rows and columns.
+- Uses SQL (Structured Query Language).
+- Supports relationships between tables.
+- Provides security and data integrity.
+- Reduces data redundancy.
+
+### Examples
+
+- Oracle Database
+- MySQL
+- PostgreSQL
+- SQL Server
+
+---
+
+# Data Types
+
+A **Data Type** specifies what kind of data can be stored in a column.
+
+Example:
+
+| Column | Data Type |
+|---------|-----------|
+| Name | VARCHAR |
+| Age | NUMBER |
+| Salary | NUMBER |
+| DOB | DATE |
+
+---
+
+# 1. CHAR
+
+CHAR stores **fixed-length character data**.
+
+### Features
+
+- Fixed length.
+- Wastes memory if data is smaller.
+- Stores letters, numbers and special characters.
+
+### Syntax
+
+```sql
+CHAR(size)
+```
+
+Example
+
+```sql
+CHAR(10)
+```
+
+If "SQL" is stored:
+
+```
+SQL_______
+```
+
+Remaining spaces are padded automatically.
+
+### Maximum Size
+
+- Oracle: 2000 characters
+
+### When to Use
+
+Use CHAR when data length is always fixed.
+
+Example:
+
+- Gender
+- Country Code
+- State Code
+
+---
+
+# 2. VARCHAR
+
+VARCHAR stores **variable-length character data**.
+
+### Features
+
+- No memory wastage.
+- Stores only entered characters.
+- Supports letters, numbers and special characters.
+
+### Syntax
+
+```sql
+VARCHAR(size)
+```
+
+Example
+
+```sql
+VARCHAR(20)
+```
+
+If "SQL" is stored, only 3 characters occupy memory.
+
+### When to Use
+
+- Name
+- Address
+- Email
+- City
+
+---
+
+# 3. VARCHAR2
+
+VARCHAR2 is the improved version of VARCHAR in Oracle.
+
+### Features
+
+- Variable-length storage.
+- Better performance.
+- Recommended in Oracle.
+
+### Syntax
+
+```sql
+VARCHAR2(size)
+```
+
+Example
+
+```sql
+VARCHAR2(50)
+```
+
+---
+
+# 4. NUMBER
+
+Stores numeric values.
+
+### Syntax
+
+```sql
+NUMBER(precision, scale)
+```
+
+### Precision
+
+Maximum number of digits.
+
+Range:
+
+```
+1 to 38
+```
+
+### Scale
+
+Digits after the decimal point.
+
+---
+
+### Examples
+
+```sql
+NUMBER(5)
+```
+
+Maximum value
+
+```
+99999
+```
+
+---
+
+```sql
+NUMBER(5,2)
+```
+
+Examples
+
+```
+999.99
+12.34
+```
+
+---
+
+```sql
+NUMBER(3,3)
+```
+
+Examples
+
+```
+0.999
+0.123
+```
+
+---
+
+# 5. DATE
+
+Stores date values.
+
+Oracle Default Format
+
+```
+DD-MON-YY
+```
+
+Example
+
+```
+27-JUL-26
+```
+
+Syntax
+
+```sql
+DATE
+```
+
+---
+
+# 6. Large Objects (LOB)
+
+Used to store very large files.
+
+---
+
+## CLOB
+
+Character Large Object
+
+Stores large text files.
+
+Examples
+
+- PDF
+- Word
+- Text files
+- XML
+
+Maximum Size
+
+Up to 4 GB
+
+---
+
+## BLOB
+
+Binary Large Object
+
+Stores binary files.
+
+Examples
+
+- Images
+- Audio
+- Video
+- JPEG
+- PNG
+- MP4
+
+Maximum Size
+
+Up to 4 GB
+
+---
+
+# Constraints
+
+Constraints are rules applied on columns to maintain data accuracy.
+
+Types of Constraints
+
+1. UNIQUE
+2. NOT NULL
+3. CHECK
+4. DEFAULT
+5. PRIMARY KEY
+6. FOREIGN KEY
+
+---
+
+# UNIQUE Constraint
+
+Ensures duplicate values are not allowed.
+
+Example
+
+```sql
+Email VARCHAR2(100) UNIQUE
+```
+
+Allowed
+
+```
+abc@gmail.com
+xyz@gmail.com
+```
+
+Not Allowed
+
+```
+abc@gmail.com
+abc@gmail.com
+```
+
+---
+
+# NOT NULL Constraint
+
+Prevents NULL values.
+
+Example
+
+```sql
+Name VARCHAR2(50) NOT NULL
+```
+
+Every row must contain a value.
+
+---
+
+# CHECK Constraint
+
+Allows only values satisfying a condition.
+
+Example
+
+```sql
+Age NUMBER CHECK(Age>=18)
+```
+
+Accepted
+
+```
+20
+25
+30
+```
+
+Rejected
+
+```
+10
+15
+```
+
+# DEFAULT Constraint
+
+Assigns a default value automatically.
+
+Example
+
+```sql
+Country VARCHAR2(20) DEFAULT 'India'
+```
+
+If no value is entered,
+
+```
+India
+```
+
+is stored automatically.
+
+---
+
+# PRIMARY KEY
+
+Uniquely identifies every record.
+
+### Properties
+
+- No duplicate values.
+- No NULL values.
+- Only one Primary Key per table.
+- Combination of UNIQUE and NOT NULL.
+
+Example
+
+```sql
+Employee_ID NUMBER PRIMARY KEY
+```
+
+---
+
+# FOREIGN KEY
+
+Creates a relationship between two tables.
+
+### Properties
+
+- Allows duplicate values.
+- Allows NULL values.
+- Multiple foreign keys are allowed.
+- Maintains Referential Integrity.
+
+Example
+
+```sql
+Department_ID NUMBER
+REFERENCES Department(Department_ID)
+```
+
+---
+
+# Example
+
+## Department Table
+
+| Department_ID | Department_Name |
+|---------------|-----------------|
+|10             | Testing         |
+|20             |Development      |
+|30             |HR               |
+
+---
+
+## Employee Table
+
+|Emp_ID|Emp_Name|Department_ID|
+|------|---------|-------------|
+|101   | Ajay     | 10         |
+|102   | Ravi     | 20         |
+|103   | Anu      | 10         |
+
+Here,
+
+```
+Department_ID
+```
+
+is
+
+- Primary Key in Department table
+- Foreign Key in Employee table
+
+---
+
+# Primary Key vs Foreign Key
+
+| Primary Key               | Foreign Key |
+|---------------------------|-----------------|
+|Uniquely identifies records|Creates relationship between tables|
+|No duplicate values        |Duplicate values allowed|
+|NULL not allowed           |NULL allowed|
+|Only one per table         |Multiple allowed|
+|Exists in Parent Table     |Exists in Child Table|
+
+---
+
+# Summary
+
+✔ RDBMS stores data in tables.
+
+✔ Data Types define what data can be stored.
+
+✔ Constraints maintain data integrity.
+
+✔ Primary Key uniquely identifies records.
+
+✔ Foreign Key connects multiple tables.
+
+---
+
+## Navigation
+
+⬅️ Previous: [Introduction to SQL](01_Introduction_to_SQL.md)
+
+🏠 Home: [README](README.md)
+
+➡️ Next: [SQL Statements](03_SQL_Statements.md)
