@@ -1,0 +1,331 @@
+*** Expression
+If any statements which gives results, is known as expression.
+
+Example:
+SAL * 12 = Result
+
+- `SAL` → Operand
+- `*` → Operator
+- `12` → Operand
+Expression is a combination of operands & operators.
+
+## Operands
+1. Column Name
+2. Values
+
+Values are classified into 3 types:
+1. Numbers
+2. Char
+3. Date
+
+### Note
+Characters and Date are case-sensitive. So, we need to enclose them within single quotes (`' '`).
+
+### Example
+**WAQTD Annual Salary of the Employees.**
+SELECT SAL*12 FROM EMP;
+
+
+## WAQTD Salary with penalty of 50.
+SELECT SAL+50 FROM EMP;
+
+## WAQTD Details of the employees along with annual salary.
+SELECT *, SAL*12 FROM EMP;
+
+# ALIAS
+- It is an alternative name which are given to column name & expression present in the result table.
+- We can use alias name with & without using keyword **AS**.
+- We can use alias name within `" "`.
+
+### Example
+SELECT SAL*12 AS "Annual Sal",
+       SAL*6 AS Half_term_sal
+FROM EMP;
+
+# SELECTION
+It is the process of retrieving the data from the table by selecting both columns as well as rows is known as Selection.
+
+## Syntax
+SELECT * / DISTINCT col_name / expression [Alias]
+FROM TN
+WHERE <filter condition>;
+
+## O.O.E (Order of Execution)
+1. FROM
+2. WHERE
+3. SELECT
+
+### Note (WHERE Clause)
+- WHERE clause is used to filter the records.
+- It executes row-by-row.
+- It executes after the execution of FROM clause.
+- We can pass multiple conditions in WHERE clause by using logical operators.
+
+## Example 1
+**WAQTD names of employees working in DNO 20.**
+SELECT ENAME
+FROM EMP
+WHERE DNO = 20;
+
+### EMP
+| EID | ENAME | SAL | DNO |
+|-----|--------|-----|-----|
+| 1 | ALLEN | 2000 | 10 |
+| 2 | SMITH | 3000 | 20 |
+| 3 | JAMES | 1500 | 30 |
+| 4 | WARD | 4000 | 20 |
+| 5 | KING | 3000 | 30 |
+
+### O/P of WHERE
+| EID | ENAME | SAL | DNO |
+|-----|--------|-----|-----|
+| 2 | SMITH | 3000 | 20 |
+| 4 | WARD | 4000 | 20 |
+
+### O/P of SELECT
+| ENAME |
+|--------|
+| Smith |
+| Ward |
+
+## Example 2
+**WAQTD Details of the employees who earning salary more than 1000.**
+SELECT *
+FROM EMP
+WHERE SAL > 1000;
+
+
+## Example 3
+**WAQTD Details of Smith.**
+SELECT *
+FROM EMP
+WHERE ENAME = 'Smith';
+
+
+*** Operators in SQL
+1) Arithmetic Operators (+, -, *, /)
+2) Concatenation Operator (||)
+3) Relational Operators (<, >, <=, >=)
+4) Comparison Operators (=, != or <>)
+5) Logical Operators (AND, OR, NOT)
+6) Special Operators
+   i) IN
+   ii) NOT IN
+   iii) BETWEEN
+   iv) NOT BETWEEN
+   v) LIKE
+   vi) NOT LIKE
+   vii) IS
+   viii) IS NOT
+
+7) Subquery Operators
+   i) ALL
+   ii) ANY
+   iii) EXISTS
+   iv) NOT EXISTS
+
+--------------------------------------------------
+
+* Concatenation Operator (||)
+- It is used to join multiple strings.
+
+Example:
+SELECT 'HI' || ENAME FROM EMP;
+
+--------------------------------------------------
+
+* Special Operators
+
+1) IN
+- It is a multi-valued operator.
+- It accepts multiple values from RHS and returns TRUE if any one condition is satisfied.
+
+Syntax:
+Column_name/expression IN (v1, v2, ..., vn);
+
+Example 1:
+WAQTD details of employees working in departments 10, 20, 30, 40.
+SELECT *
+FROM EMP
+WHERE DEPTNO IN (10,20,30,40);
+
+Example 2:
+WAQTD details of employees working as Clerk and Analyst.
+SELECT *
+FROM EMP
+WHERE JOB IN ('CLERK','ANALYST');
+
+--------------------------------------------------
+
+2) NOT IN
+- It is similar to the IN operator.
+- Instead of selecting the values, it rejects them.
+
+Syntax:
+Column_name/expression NOT IN (v1, v2, ..., vn);
+
+Example:
+WAQTD details of the employees except the departments 10 or 30.
+SELECT *
+FROM EMP
+WHERE DEPTNO NOT IN (10,30);
+
+--------------------------------------------------
+
+3) BETWEEN
+- Whenever we have a range of values, we can use BETWEEN operator.
+- We cannot interchange the ranges.
+- We cannot use brackets.
+- It includes the given range.
+
+Syntax:
+Column_name/expression BETWEEN lower_range AND higher_range;
+
+Example 1:
+WAQTD details of employees earning salary in the range of 1000 to 4000.
+SELECT *
+FROM EMP
+WHERE SAL BETWEEN 1000 AND 4000;
+
+Example 2:
+WAQTD details of employees earning salary between 1000 and 2999.
+SELECT *
+FROM EMP
+WHERE SAL BETWEEN 1000 AND 2999;
+
+--------------------------------------------------
+
+4) NOT BETWEEN
+- It is similar to BETWEEN operator.
+- Instead of selecting the values, it rejects them.
+
+Syntax:
+Column_name/expression NOT BETWEEN lower_range AND higher_range;
+
+Example:
+WAQTD details of the employees except who are earning salary from 1000 to 2000.
+SELECT *
+FROM EMP
+WHERE SAL NOT BETWEEN 1000 AND 2000;
+
+--------------------------------------------------
+
+5) LIKE
+- It is used to perform pattern matching.
+
+Syntax:
+Column_name/expression LIKE pattern_to_match;
+
+Example 1:
+WAQTD employee names if their name starts with character 'A'.
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE 'A%';
+
+Example 2:
+WAQTD employee names if their name ends with character 'S'.
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '%S';
+
+* Percentile (%)
+- It can accept any number of characters, one character, or no characters.
+
+* Underscore (_)
+- It can accept exactly one character.
+
+Example 1:
+WAQTD employee names if the name has 2nd character as 'A'.
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '_A%';
+
+Example 2:
+WAQTD employee names if the last before character is 'E'.
+SELECT ENAME
+FROM EMP
+WHERE ENAME LIKE '%E_';
+
+Example 3:
+WAQTD details of the employees if they are earning 4-digit salary.
+SELECT *
+FROM EMP
+WHERE SAL LIKE '____';
+
+--------------------------------------------------
+
+6) NOT LIKE
+- It is similar to LIKE operator.
+- Instead of selecting the values, it rejects them.
+
+Syntax:
+Column_name/expression NOT LIKE pattern_to_match;
+
+Example:
+WAQTD employee names except whose name starts with 'A'.
+SELECT ENAME
+FROM EMP
+WHERE ENAME NOT LIKE 'A%';
+
+--------------------------------------------------
+
+7) IS
+- It is used to compare with NULL values.
+
+Syntax:
+Column_name/expression IS NULL;
+
+Example:
+WAQTD details of the employees not earning commission.
+SELECT *
+FROM EMP
+WHERE COMM IS NULL;
+
+--------------------------------------------------
+
+8) IS NOT
+- It is used to compare with NOT NULL values.
+
+Syntax:
+Column_name/expression IS NOT NULL;
+
+Questions
+
+1) WAQTD Details of the employees, if the name Contains atleast 2 A's.
+Ans: SELECT ENAME FROM EMP WHERE ENAME LIKE '%A%A%';
+
+2) WAQTD Employees Names if the name Contains exactly 2 A's.
+Ans: SELECT ENAME FROM EMP WHERE ENAME LIKE '%A%A%' AND ENAME NOT LIKE '%A%A%A%';
+
+3) WAQTD Employees Name if the name starts with vowels.
+Ans: SELECT ENAME FROM EMP WHERE ENAME LIKE 'A%' OR ENAME LIKE 'E%' OR ENAME LIKE 'I%' OR ENAME LIKE 'O%' OR ENAME LIKE 'U%';
+
+4) WAQTD Employees Name if the name starts with consonants.
+Ans: SELECT ENAME FROM EMP WHERE ENAME NOT LIKE 'A%' AND ENAME NOT LIKE 'E%' AND ENAME NOT LIKE 'I%' AND ENAME NOT LIKE 'O%' AND ENAME NOT LIKE 'U%';
+
+
+* Logical operators:-
+1) AND
+2) OR
+3) NOT
+
+AND:-
+⇒ It is a binary operator, it returns true when both the conditions are satisfied.
+
+OR:-
+⇒ It is a binary operator, it returns true if any one condition is satisfied.
+
+NOT:-
+⇒ It is a unary operator used to negate the values.
+
+1) WAQTD EMPNAME working in Deptno=20 and earning Salary more than 2000.
+Ans: SELECT ENAME FROM EMP WHERE DEPTNO=20 and SAL>2000;
+
+2) WAQTD Details of the employees working in DEPTNO=10 (&) 20.
+Ans: SELECT * FROM EMP WHERE DEPTNO=10 OR DEPTNO=20;
+
+3) WAQTD Details of the employees except Clerk.
+Ans: SELECT * FROM EMP WHERE NOT JOB = 'Clerk';
+(or)
+JOB != 'Clerk';
+JOB <> 'Clerk';
