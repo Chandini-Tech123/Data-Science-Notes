@@ -1,0 +1,277 @@
+## Functions
+
+* Functions:-
+Functions are block of code & list of instructions
+to perform a specific task
+
+                functions()
+                    |
+        ___________________________
+       |                            |
+   inbuilt()                  users defined()
+       |
+   _________
+  |          |
+SRF()      MRF() / aggregation
+                    group()
+
+IAP  ___  1 O/P
+     ___  2 O/P
+2OP  ___  NOP
+NILP set rer
+
+     1 I/P
+     2 I/P ----+-----1 O/P
+     3 I/P     gbg
+
+⇒ In generally functions are classified in 2 types
+1) inbuilt ()
+2) users defined ()
+
+Inbuilt functions:-
+It is classified in 2 types.
+1) Single Row function (SRF)
+2) Multi Row function (MRF)
+
+* SRF:-
+⇒ It take single input and generates the single
+output.
+⇒ It executes row by row
+    it generates 'n' no of o/p.
+
+
+1) length()
+Select length (ename) from Emp; → O/P
+                              Length(ename)
+                                    5
+                                    4
+
+EMP
+ENAME   SAL
+ALLEN   100
+WARD    200
+MILLER  300
+
+* MRF():-
+⇒ It Combines all the input and generates the
+single output.
+⇒ It executes group by group
+⇒ for n' of i/p it generates single O/P
+
+Ex: i) max()
+Select max(sal)                O/P  MAX(SAL)
+from EMP;                            300
+
+Types of MRF():-
+1) Max()
+2) Min()
+3) Sum()
+4) Avg()
+5) Count()
+
+Rules for MRF():-
+1) we cannot pass column name with MRF().
+2) we cannot pass multiple argument inside MRF().
+3) we cannot pass MRF() in where class.
+4) It ignores null values
+5) we can pass asterisk as an argument only in
+   count function.
+
+
+
+## Group By Clause
+
+* GROUP BY CLAUSE:-
+⇒ Group by clause is used to group the records.
+⇒ It executes row by row.
+⇒ It executes after the execution of WHERE clause.
+⇒ we can use Group By clause without WHERE
+  clause.
+⇒ If any clause executes after Group By clause then
+  that class executes GROUP BY GROUP.
+
+Syntax:-
+SELECT Group function / group by expression
+FROM Table-name
+WHERE <filter-conditions>
+GROUP BY col-name / expression;
+
+Order of Execution (O.O.E):-
+1) FROM
+2) WHERE - RBR
+3) GROUP BY - GBR RBR
+4) SELECT - GBG
+
+1) WAQTD No. of emp working in department.
+Ans: SELECT Count(*)
+     FROM EMP
+     GROUP BY DEPTNO;
+
+---
+
+EMP (table)
+EID  ENAME   SAL   DNO
+1    ALLEN   2000  10
+2    SMITH   3000  20
+3    JAMES   1000  30
+4    WARD    2500  20
+5    KING    3000  30
+6    MILLER  1500  20
+
+O/P of group by →
+10
+1  ALLEN  2000  10
+
+20
+2  SMITH  3000  20
+4  WARD   2500  20
+6  MILLER 1500  20
+
+30
+3  JAMES  1000  30
+5  KING   3000  30
+
+O/P of select
+Count(*)
+   1
+   3
+   2
+
+GROUP BY Expression:-
+The column name & expression which we have passed
+in the group by class, the same column name/express
+-ion we can pass with Multi-Row-function is known
+GROUP BY expression
+
+Ex: SELECT count(*), DEPTNO
+    FROM EMP
+    GROUP BY DEPTNO;
+
+1) WAQTD Max & Min salary given to the clerk in
+each department.
+Ans: SELECT MAX(SAL), MIN(SAL)   DEPTNO
+     FROM EMP
+     WHERE JOB = 'CLERK'
+     GROUP BY DEPTNO;
+
+2) WAQTD No. of Emp having Character 'A' in their
+name.
+Ans: SELECT Count(*) FROM EMP WHERE ENAME LIKE
+     '%A%' GROUP BY DEPTNO;
+
+---
+
+## Having Clause
+
+* Having Clause:-
+⇒ It is used to filter the groups.
+⇒ It execute gbg (group by group)
+⇒ It executes after the execution of group by clause.
+⇒ we cannot use having clause without group by clause.
+⇒ we can pass multi-row functions in having clause.
+
+Syntax:-
+SELECT group function / group by expression
+FROM TN
+WHERE <filter condition>
+group by colname / expression
+Having <group filter Condition>;
+
+O.O.E
+1) FROM
+2) WHERE - RBR
+3) GROUP BY - RBR
+4) HAVING - GBG
+5) SELECT - GBG
+
+1) WAQTD No. of emp working in each department in
+which atleast 2 emp are working.
+Ans: SELECT Count(*)
+     FROM EMP
+     GROUP BY DNO
+     Having Count(*)>1;
+
+---
+
+EMP (table)
+EID  ENAME   SAL   DNO
+1    Allen   2000  10
+2    Smith   1000  20
+3    James   3000  30
+4    Ward    2500  20
+5    King    4000  30
+6    miller  1500  20
+
+O/P of select
+Count(*)
+   3
+   2
+
+2) WAQTD Max, min and AVG SAL given to the employees
+working as clerk in each department if their AVG
+Sal is more than 1000.
+Ans: SELECT MAX(SAL), MIN(SAL), AVG(SAL)
+     FROM EMP
+     WHERE JOB = 'CLERK'
+     GROUP BY DEPTNO
+     HAVING AVG(SAL) > 1000;
+
+3) WAQTD No. of Emp working in each department in
+which 2 emp are working but not more than 5.
+Ans: SELECT Count(*) FROM EMP
+     GROUP BY DEPTNO
+     HAVING Count(*) >= 2 and Count(*) <= 5;
+
+---
+
+## Order By Clause
+
+* Order by clause:-
+⇒ It is used to arrange the data either ascending or
+descending order
+⇒ It executes RBR.
+⇒ It executes after the execution of select class.
+⇒ If we don't specify either ASC & DESC order, by defau
+  -lt it arrange the data in ASC order.
+⇒ It should be the last statement in the query.
+
+Syntax:-
+Select group function/ group by expression
+FROM Table_Name
+Where <filter Conditions>
+group by col-name/expression
+Having <group filter Condition>
+Order by col-name/expression [ASC/DESC];
+
+O.O.E
+1) FROM       2) Where     3) group by     4) having
+5) Select     6) Order by → RBR
+
+Example:-
+SELECT SAL              Ex-2: SELECT SAL
+FROM EMP                      FROM EMP
+Order by SAL ASC;             order by SAL DESC;
+
+O/P:  SAL                     O/P:  SAL
+      800                           1250
+      950                           1100
+      1100                          950
+      1250                          800
+
+---
+
+Ex-3: SELECT ENAME
+      FROM EMP           →  O/P:- ADAMS
+      ORDER BY ENAME;         ALLEN
+                               BLAKE
+
+Questions:-
+1) WAQTD No. of emp hired on the same date into the
+same department.
+Ans: SELECT Count(*) FROM EMP GROUP BY HD, DNO
+     Having Count(*) > 1;
+
+2) WAQTD No. of emp getting the same salary in the
+same department.
+Ans: SELECT Count(*) FROM EMP GROUP BY SAL, DNO
+     Having Count(*) > 1;
