@@ -261,4 +261,158 @@ PURGE TABLE CLERK;
 | Data will not recover once the data is truncated. | Table can restore after dropping the table from the database (using Flashback, if available). |
 
 
+### Data Query Language (DQL)
+This language is used to retrieve the database.
 
+It has four statements:
+
+1. SELECT
+2. Projection
+3. Selection
+4. Joins
+
+## SELECT
+It is a process retrieve the data from the tables and display it.
+
+## Projection
+It is a process retrieve the data from the tables by selecting only the columns is known projection.
+- In projection all the will present under the Particulars columns by default.
+
+## Selection
+It is process retrieve the data from the table by selecting both columns as well as rows is known as Selection.
+
+---
+
+# Joins
+It is process retrieve the data from multiple table is known as Joins.
+
+---
+
+# Projection
+## Syntax
+```sql
+SELECT col_name FROM TABLENAME;
+
+SELECT DISTINCT col_name/expression(alias) FROM TB;
+```
+
+### Example
+```sql
+SELECT ENAME FROM EMP;
+```
+
+## Order of Execution
+1. From clause starts the execution first. It enter inside database then select the particular table and put the table under execution.
+2. After the execution of FROM clause SELECT clause starts the execution. It select the particular column name which we have passed, then display the column as the output.
+3. So, Select clause is responsible for preparing the result table.
+
+---
+
+## 1) Write a query to display name of all the employees.
+SELECT ENAME FROM EMP;
+
+### EMP
+
+| EID | ENAME | SAL | DNO |
+|-----|-------|-----|-----|
+| 1 | Allen | 2000 | 10 |
+| 2 | Smith | 3000 | 20 |
+| 3 | James | 1000 | 30 |
+| 4 | Ward | 1500 | 20 |
+| 5 | King | 3000 | 30 |
+
+### O/P of Select Clause
+
+| ENAME |
+|--------|
+| Allen |
+| Smith |
+| James |
+| Ward |
+| King |
+
+---
+
+## 2) WAQTD Salary of the employees.
+SELECT SAL FROM EMP;
+
+
+## 3) WAQTD EMP name & Salary.
+SELECT ENAME, SAL FROM EMP;
+
+## 4) WAQTD Details of the employees.
+SELECT * FROM EMP;
+
+OR
+
+SELECT EID, ENAME, SAL, DNO FROM EMP;
+
+
+## Asterisk (*)
+It means select all the records from the table.
+
+## Semicolon (;)
+It means end of the query.
+
+```sql
+SET LINES 100 PAGES 100;
+→ For big alignment.
+
+
+## DISTINCT
+- Distinct clause is used to remove the duplicate repeated values from the resulted table.
+- We should pass DISTINCT clause as the first argument into the SELECT clause.
+- We can pass multiple columns into DISTINCT clause.
+- It removes the combination of duplicate records from both columns.
+
+
+## 1) WAQTD different Employee names.
+SELECT DISTINCT ENAME FROM EMP;
+
+### Input
+| ENAME |
+|--------|
+| A |
+| B |
+| C |
+| D |
+| C |
+| A |
+
+### O/P
+| ENAME |
+|--------|
+| A |
+| B |
+| C |
+| D |
+
+### EMP
+| EID | ENAME | SAL | DNO |
+|-----|-------|-----|-----|
+| 1   | A     | 200 | 10 |
+| 2   | B     | 300 | 20 |
+| 3   | C     | 150 | 30 |
+| 4   | D     | 100 | 20 |
+| 5   | C     | 150 | 30 |
+| 6   | A     | 100 | 20 |
+
+## 2) WAQTD different salaries from EMP table.
+SELECT DISTINCT SAL FROM EMP;
+
+### Input
+| SAL |
+|-----|
+| 200 |
+| 300 |
+| 150 |
+| 100 |
+| 150 |
+
+### O/P
+| SAL |
+|-----|
+| 200 |
+| 300 |
+| 150 |
+| 100 |
